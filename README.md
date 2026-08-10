@@ -49,7 +49,7 @@ project_part4/
 ├── notebooks/
 │   └── part4_agent_demo.ipynb
 │
-├── .env
+├
 ├── .gitignore
 └── README.md
 ```
@@ -285,21 +285,37 @@ The result correctly identifies positive product-quality feedback while recogniz
 
 ### Step 1 — Install Dependencies
 
-Install the required Python packages:
+From the Part 4 project directory, create a virtual environment:
 
 ```bash
-pip install langchain langgraph langchain-google-genai python-dotenv
+python -m venv .venv
 ```
+
+On Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install the pinned dependencies from `requirements.txt`:
+
+```bash
+pip install -r requirements.txt
+```
+
+The exact dependency versions used by the project are listed in `requirements.txt`.
 
 ### Step 2 — Configure the API Key
 
-Create a `.env` file in the project root:
+Create a local `.env` file in the project root:
 
-```text
-GOOGLE_API_KEY=your_api_key_here
+```env
+GEMINI_API_KEY=your_api_key_here
 ```
 
-Do not commit the API key to GitHub.
+The API key must not be committed to GitHub.
+
+The `.env` file is excluded through `.gitignore`.
 
 ### Step 3 — Run the Notebook
 
@@ -311,47 +327,4 @@ notebooks/part4_agent_demo.ipynb
 
 Run the cells in order to reproduce the demonstrations.
 
----
-
-## 14. Security
-
-The Gemini API key is stored in the `.env` file rather than directly inside the source code.
-
-The `.env` file should be excluded from GitHub using `.gitignore`.
-
-Example:
-
-```text
-.env
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-```
-
----
-
-## 15. Key Learning Outcomes
-
-Through this project, the following concepts were demonstrated:
-
-* AI agent development
-* LLM tool calling
-* LangChain agents
-* LangGraph checkpointing
-* Conversation memory
-* Native tool-call logging
-* Prompt design
-* Structured sentiment analysis
-* Python project organization
-* Environment-variable management
-* Secure API-key handling
-
----
-
-## 16. Conclusion
-
-This project demonstrates a practical AI agent for customer clothing-review analysis.
-
-The system combines a large language model with specialized tools to analyze reviews, retrieve product information, maintain conversation context, and demonstrate agentic tool use.
-
-The project provides a foundation for extending customer insights systems with additional tools, review categories, product databases, and analytics capabilities.
+Some agent demonstrations require an available Gemini API quota. If the Gemini free-tier quota is exhausted, the agent may return a `429 RESOURCE_EXHAUSTED` error even though the project code is correctly configured.
